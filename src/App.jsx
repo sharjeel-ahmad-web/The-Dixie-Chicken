@@ -117,10 +117,22 @@ export default function App() {
       </div>
 
       <header className={`header ${scrolled ? 'header-solid' : ''}`}>
-        <a className="brand" href="#" aria-label="Top Dixie Chicken home">
-          <img src="/logo.png" alt="Top Dixie Chicken" />
+        <motion.a
+          className="brand"
+          href="#"
+          aria-label="Top Dixie Chicken home"
+          initial={reduceMotion ? false : { opacity: 0, x: -18 }}
+          animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+        >
+          <motion.img
+            src="/logo.png"
+            alt="Top Dixie Chicken"
+            animate={reduceMotion ? undefined : { rotate: [0, -3, 3, 0], scale: [1, 1.04, 1] }}
+            transition={{ duration: 1.8, delay: 0.7, repeat: Infinity, repeatDelay: 4.5 }}
+          />
           <span>TOP DIXIE<br /><b>CHICKEN</b></span>
-        </a>
+        </motion.a>
         <nav className={`nav ${mobileOpen ? 'nav-open' : ''}`} aria-label="Primary navigation">
           <a href="#" onClick={() => setMobileOpen(false)}>Home</a>
           <a href="#menu" onClick={() => setMobileOpen(false)}>Menu</a>
@@ -216,13 +228,82 @@ export default function App() {
 
         <section className="combo-section section" id="deals">
           <div className="combo-banner">
-            <div className="combo-copy"><span className="kicker">A LITTLE EXTRA FLAVOUR</span><h2>10% OFF<br />YOUR ORDER</h2><p>Use code <b>DIXIE10</b> when ordering through our official online ordering site.</p><a className="button button-yellow" href="https://www.topdixiechicken.com/" target="_blank" rel="noreferrer">ORDER ONLINE <ArrowRight size={18} /></a></div>
-            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=1000&q=90" alt="Chicken meal box" loading="lazy" />
+            <motion.div
+              className="combo-copy"
+              initial={reduceMotion ? false : { opacity: 0, x: -28 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.65, ease: 'easeOut' }}
+            >
+              <motion.span
+                className="kicker"
+                animate={reduceMotion ? undefined : { scale: [1, 1.06, 1] }}
+                transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 1.8 }}
+              >
+                A LITTLE EXTRA FLAVOUR
+              </motion.span>
+              <motion.h2
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.58, delay: 0.12 }}
+              >
+                10% OFF<br />YOUR ORDER
+              </motion.h2>
+              <motion.p
+                initial={reduceMotion ? false : { opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.55, delay: 0.24 }}
+              >
+                Use code <b>DIXIE10</b> when ordering through our official online ordering site.
+              </motion.p>
+              <motion.a
+                className="button button-yellow"
+                href="https://www.topdixiechicken.com/"
+                target="_blank"
+                rel="noreferrer"
+                whileHover={reduceMotion ? undefined : { scale: 1.04, y: -3 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                ORDER ONLINE <ArrowRight size={18} />
+              </motion.a>
+            </motion.div>
+            <div className="deal-video">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/menu/photo-1626082927389-6cd097cdc6ec.jpg"
+              >
+                <source src="/video/deal-section.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
         </section>
 
         <section className="story-section section" id="story">
-          <div className="story-image"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=1000&q=85" alt="Freshly prepared chicken meal" loading="lazy" /></div>
+          <motion.div
+            className="story-image"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.96, x: -24 }}
+            whileInView={{ opacity: 1, scale: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+          >
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/menu/photo-1626082927389-6cd097cdc6ec.jpg"
+              aria-label="Top Dixie Chicken food preparation"
+            >
+              <source src="/video/about-section.mp4" type="video/mp4" />
+            </video>
+          </motion.div>
           <motion.div className="story-copy" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
             <span className="kicker">TOP DIXIE CHICKEN</span>
             <h2>MADE FOR THE<br />MOMENTS YOU CRAVE.</h2>
