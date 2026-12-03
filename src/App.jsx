@@ -145,7 +145,18 @@ export default function App() {
           <button className="cart-button" aria-label={`Cart with ${cartCount} items`} onClick={() => setCartOpen(true)}>
             <ShoppingBag size={20} /><span>{cartCount}</span>
           </button>
-          <a className="order-button" href="https://www.topdixiechicken.com/" target="_blank" rel="noreferrer">Order Now</a>
+          <motion.a
+            className="order-button order-pulse"
+            href="https://www.topdixiechicken.com/"
+            target="_blank"
+            rel="noreferrer"
+            animate={reduceMotion ? undefined : { y: [0, -3, 0], scale: [1, 1.04, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 1.2, ease: 'easeInOut' }}
+            whileHover={reduceMotion ? undefined : { scale: 1.08, y: -3 }}
+            whileTap={{ scale: 0.96 }}
+          >
+            Order Now
+          </motion.a>
           <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setMobileOpen((value) => !value)}>
             {mobileOpen ? <X /> : <MenuIcon />}
           </button>
@@ -172,7 +183,18 @@ export default function App() {
             <motion.h1 variants={heroItemVariants}>BIG FLAVOUR.<br /><span>SERIOUS CRAVINGS.</span></motion.h1>
             <motion.p variants={heroItemVariants}>Your favourite chicken, burgers and more. Made for your cravings.</motion.p>
             <motion.div className="hero-buttons" variants={heroItemVariants}>
-              <a className="button button-primary" href="https://www.topdixiechicken.com/" target="_blank" rel="noreferrer">ORDER NOW <ArrowRight size={19} /></a>
+              <motion.a
+                className="button button-primary order-pulse"
+                href="https://www.topdixiechicken.com/"
+                target="_blank"
+                rel="noreferrer"
+                animate={reduceMotion ? undefined : { scale: [1, 1.035, 1] }}
+                transition={{ duration: 1.45, repeat: Infinity, repeatDelay: 0.9, ease: 'easeInOut' }}
+                whileHover={reduceMotion ? undefined : { scale: 1.06, y: -4 }}
+                whileTap={{ scale: 0.96 }}
+              >
+                ORDER NOW <ArrowRight size={19} />
+              </motion.a>
               <button className="button button-outline" onClick={() => scrollToMenu()}>EXPLORE MENU</button>
             </motion.div>
             <motion.div className="offer-chip" variants={heroItemVariants}><Star size={15} fill="currentColor" /> GET 10% OFF · USE CODE DIXIE10</motion.div>
@@ -430,7 +452,21 @@ export default function App() {
         <span>WhatsApp us</span>
       </a>
 
-      <nav className="mobile-order-bar" aria-label="Quick actions"><button onClick={() => scrollToMenu()}><MenuIcon size={19} /><span>Menu</span></button><button className="mobile-cart" onClick={() => setCartOpen(true)}><ShoppingBag size={19} /><span>Cart</span><b>{cartCount}</b></button><a href="https://www.topdixiechicken.com/" target="_blank" rel="noreferrer">Order now</a></nav>
+      <nav className="mobile-order-bar" aria-label="Quick actions">
+        <button onClick={() => scrollToMenu()}><MenuIcon size={19} /><span>Menu</span></button>
+        <button className="mobile-cart" onClick={() => setCartOpen(true)}><ShoppingBag size={19} /><span>Cart</span><b>{cartCount}</b></button>
+        <motion.a
+          className="order-pulse"
+          href="https://www.topdixiechicken.com/"
+          target="_blank"
+          rel="noreferrer"
+          animate={reduceMotion ? undefined : { scale: [1, 1.035, 1] }}
+          transition={{ duration: 1.35, repeat: Infinity, repeatDelay: 0.8, ease: 'easeInOut' }}
+          whileTap={{ scale: 0.94 }}
+        >
+          Order now
+        </motion.a>
+      </nav>
     </div>
   )
 }

@@ -16,6 +16,10 @@
 .cart-button, .menu-toggle { width: 43px; height: 43px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: white; display: grid; place-items: center; position: relative; }
 .cart-button span { position: absolute; right: -3px; top: -4px; min-width: 17px; height: 17px; border-radius: 20px; background: var(--yellow); color: var(--charcoal); display: grid; place-items: center; font-size: 10px; font-weight: 900; border: 2px solid var(--charcoal); }
 .order-button { height: 43px; padding: 0 20px; border-radius: 30px; background: var(--red); color: white; display: inline-flex; align-items: center; font-size: 13px; font-weight: 900; letter-spacing: .5px; }
+.order-pulse { position: relative; isolation: isolate; overflow: hidden; box-shadow: 0 8px 24px rgba(198,40,40,.28), 0 0 0 0 rgba(198,40,40,.42); animation: orderPulse 2.2s ease-out infinite; }
+.order-pulse::after { content: ''; position: absolute; z-index: -1; top: -25%; bottom: -25%; width: 38%; left: -55%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.48), transparent); transform: skewX(-18deg); animation: orderShine 2.8s ease-in-out infinite; }
+@keyframes orderPulse { 0%,100% { box-shadow: 0 8px 24px rgba(198,40,40,.28), 0 0 0 0 rgba(198,40,40,.38); } 50% { box-shadow: 0 11px 30px rgba(198,40,40,.38), 0 0 0 9px rgba(198,40,40,0); } }
+@keyframes orderShine { 0%,48% { left: -55%; } 72%,100% { left: 125%; } }
 .menu-toggle { display: none; }
 
 .hero-section { height: min(680px, 82vh); min-height: 590px; position: relative; display: flex; align-items: center; overflow: hidden; background: #171717; padding: 105px 7% 40px; }
@@ -190,6 +194,11 @@ footer { background: #111; color: white; padding: 70px 7% 20px; }
 .checkout-summary div { display: flex; justify-content: space-between; }
 .checkout-summary small { display: block; color: #888; margin-top: 5px; }
 .mobile-order-bar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .order-pulse,
+  .order-pulse::after { animation: none !important; }
+}
 
 @media (max-width: 900px) {
   .header { height: 68px; }
